@@ -17,16 +17,15 @@ public class SkincareQueries {
 
             while (rs.next()) {
                 rows.add(String.format(
-                    "#%d | %s ($%.2f)",
-                    rs.getInt("product_id"),
-                    rs.getString("product_name"),
-                    rs.getDouble("price")
+                    "#" + rs.getInt("product_id")
+                    + " | " + rs.getString("product_name")
+                    + " ($" + rs.getDouble("price") + ")"
                 ));
             }
         }
         return rows;
     }
-
+    
     public int insertProduct(int brandId, int categoryId, String productName, double price)
             throws SQLException {
         String sql = "INSERT INTO products (brand_id, category_id, product_name, price) "
@@ -47,6 +46,7 @@ public class SkincareQueries {
         }
     }
 
+    //updating price of product
     public boolean updatePrice(int productId, double newPrice) throws SQLException {
         String sql = "UPDATE products SET price = ? WHERE product_id = ?";
         try (Connection conn = DbConnection.getConnection();
@@ -58,6 +58,7 @@ public class SkincareQueries {
         }
     }
 
+    //query to delte product
     public boolean deleteProduct(int productId) throws SQLException {
         String sql = "DELETE FROM products WHERE product_id = ?";
         try (Connection conn = DbConnection.getConnection();
@@ -97,7 +98,7 @@ public class SkincareQueries {
         return list;
     }
 
-    //searching across related entities- products, brands, categories
+    //query to search across related entities- products, brands, categories
     public List<String> searchProductsDetailed(String keyword) throws SQLException {
         String sql = "SELECT p.product_id, p.product_name, p.price, b.brand_name, c.category_name "
                 + "FROM products p "
@@ -130,6 +131,7 @@ public class SkincareQueries {
         return rows;
     }
 
+    //query to add product to routine
     public boolean addProductToRoutine(int routineId, int productId, int stepNumber, String frequency)
             throws SQLException {
         String sql = "INSERT INTO routine_products (routine_id, product_id, step_number, frequency) "
@@ -146,6 +148,7 @@ public class SkincareQueries {
         }
     }
 
+    //query to update routine
     public boolean updateRoutineStepNumber(int routineId, int productId, int newStepNumber)
             throws SQLException {
         String sql = "UPDATE routine_products SET step_number = ? "
@@ -161,6 +164,7 @@ public class SkincareQueries {
         }
     }
 
+    //query to remove product from routine
     public boolean removeProductFromRoutine(int routineId, int productId) throws SQLException {
         String sql = "DELETE FROM routine_products WHERE routine_id = ? AND product_id = ?";
 
@@ -263,7 +267,8 @@ public class SkincareQueries {
                 + "p.product_name, b.brand_name, p.price "
                 + "FROM products p "
                 + "JOIN brands b ON p.brand_id = b.brand_id "
-                + "ORDER BY price_rank, p.product_name ";
+                + "ORDER BY price_rank, p.product_name "
+                + "LIMIT ?";
 
         List<String> rows = new ArrayList<>();
         try (Connection conn = DbConnection.getConnection();

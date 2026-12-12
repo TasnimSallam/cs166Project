@@ -1,20 +1,7 @@
-import java.awt.FlowLayout;
-import java.sql.SQLException;
-import java.util.List;
-import javax.swing.JButton;
-import javax.swing.JComboBox;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JScrollPane;
-import javax.swing.JTabbedPane;
-import javax.swing.JTable;
-import javax.swing.JTextArea;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
-import javax.swing.JCheckBox;
+import java.awt.*;
+import java.sql.*;
 
 public class AppGui extends JFrame {
     private final SkincareQueries queries = new SkincareQueries();
@@ -25,25 +12,34 @@ public class AppGui extends JFrame {
     public AppGui() {
         setTitle("Skincare Database App");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(860, 540);
+        setSize(950, 650);
         setLocationRelativeTo(null);
 
         JTabbedPane tabs = new JTabbedPane();
+        
         tabs.add("My Profile", makeProfileTab());
         tabs.add("My Product Shelf", makeShelfTab());
         tabs.add("Discover Products", makeProductsTab());
         tabs.add("My Routines", makeRoutinesTab());
         
-        add(tabs);
+        add(tabs, BorderLayout.CENTER);
 
         loadProducts();
     }
 
+    private JPanel basePanel() {
+        JPanel panel = new JPanel(new BorderLayout(8, 8));
+        panel.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
+        return panel;
+    }
+
     private void showError(Exception ex) {
         if (ex instanceof SQLException) {
-            JOptionPane.showMessageDialog(this, SkincareQueries.friendlyError((SQLException) ex));
-        } 
-        else {
+            JOptionPane.showMessageDialog(
+                    this,
+                    SkincareQueries.friendlyError((SQLException) ex)
+            );
+        } else {
             JOptionPane.showMessageDialog(this, ex.getMessage());
         }
     }
@@ -75,7 +71,7 @@ public class AppGui extends JFrame {
         }
     }
 
-    //user profile:
+    //tab 1, user profile:
     JPanel makeProfileTab() {
         JPanel tab = new JPanel(new FlowLayout(FlowLayout.LEFT));
         
