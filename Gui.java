@@ -2,14 +2,15 @@ import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.sql.*;
+import java.util.List;
 
-public class AppGui extends JFrame {
+public class Gui extends JFrame {
     private final SkincareQueries queries = new SkincareQueries();
     private final DefaultTableModel tableModel = new DefaultTableModel(new String[]{"Products"}, 0);
     private final JTextArea output = new JTextArea(14, 65);
     private int currentUserId = -1;
 
-    public AppGui() {
+    public Gui() {
         setTitle("Skincare Database App");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setSize(950, 650);
@@ -400,6 +401,6 @@ public class AppGui extends JFrame {
     }
 
     public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> new AppGui().setVisible(true));
+        SwingUtilities.invokeLater(() -> new Gui().setVisible(true));
     }
 }
