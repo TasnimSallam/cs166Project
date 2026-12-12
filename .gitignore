@@ -1,0 +1,7 @@
+.env
+*.class
+*.jar
+.DS_Store
+.idea/
+.vscode/
+__pycache__/
