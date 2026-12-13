@@ -58,7 +58,7 @@ public class SkincareQueries {
         }
     }
 
-    //query to delte product
+    //to delete product
     public boolean deleteProduct(int productId) throws SQLException {
         String sql = "DELETE FROM products WHERE product_id = ?";
         try (Connection conn = DbConnection.getConnection();
