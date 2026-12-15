@@ -16,11 +16,11 @@ public class SkincareQueries {
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
-                rows.add(String.format(
+                rows.add(
                     "#" + rs.getInt("product_id")
                     + " | " + rs.getString("product_name")
                     + " ($" + rs.getDouble("price") + ")"
-                ));
+                );
             }
         }
         return rows;
