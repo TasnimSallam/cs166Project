@@ -1,4 +1,5 @@
-# cs166 Final Project: Beauty & Skincare Products Database
+# CS166 Final Project: Beauty & Skincare Products Database
+Tasnim Sallam
 
 ## Overview
 
